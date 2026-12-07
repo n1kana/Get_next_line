@@ -6,7 +6,7 @@
 /*   By: lemille <lemille@student.42lyon.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 19:44:30 by lemille           #+#    #+#             */
-/*   Updated: 2026/12/07 10:40:24 by lemille          ###   ########lyon.fr   */
+/*   Updated: 2026/12/07 12:06:23 by lemille          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -116,6 +116,8 @@ char	*get_next_line(int fd)
 {
 	static char	*remain;
 
+	if (fd < 0 || BUFFER_SIZE <= 0)
+		return (NULL);
 	remain = ft_read_loop(fd, remain);
 	return (ft_finish(&(remain)));
 }
