@@ -6,7 +6,7 @@
 /*   By: lemille <lemille@student.42lyon.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 19:44:30 by lemille           #+#    #+#             */
-/*   Updated: 2026/12/02 18:05:11 by lemille          ###   ########lyon.fr   */
+/*   Updated: 2026/12/07 10:28:25 by lemille          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,12 +67,12 @@ static char	*ft_read_loop(int fd, char *remain)
 
 	dest = malloc((BUFFER_SIZE) + 1);
 	if (!dest)
-		return (free(remain), NULL);
+		return (ft_free_all(remain, NULL));
 	while (!ft_strchr(remain, '\n'))
 	{
 		k = read(fd, dest, BUFFER_SIZE);
 		if (k < 0)
-			return (free(dest), free(remain), NULL);
+			return (ft_free_all(remain, dest));
 		dest[k] = '\0';
 		if (k == 0)
 			break ;
@@ -80,7 +80,7 @@ static char	*ft_read_loop(int fd, char *remain)
 		free(remain);
 		remain = temp;
 		if (!remain)
-			return (free(dest), NULL);
+			return (ft_free_all(dest, NULL));
 	}
 	free(dest);
 	return (remain);

@@ -6,7 +6,7 @@
 /*   By: lemille <lemille@student.42lyon.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 08:40:38 by lemille           #+#    #+#             */
-/*   Updated: 2026/11/30 11:41:58 by lemille          ###   ########lyon.fr   */
+/*   Updated: 2026/12/07 10:26:03 by lemille          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,4 +88,11 @@ char	*ft_strjoin(char const *s1, char const *s2)
 		dest[k++] = s2[s2_len++];
 	dest[k] = '\0';
 	return (dest);
+}
+
+void	*ft_free_all(void *a, void *b)
+{
+	free(a);
+	free(b);
+	return (NULL);
 }

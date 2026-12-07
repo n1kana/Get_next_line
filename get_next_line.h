@@ -6,7 +6,7 @@
 /*   By: lemille <lemille@student.42lyon.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 08:39:44 by lemille           #+#    #+#             */
-/*   Updated: 2026/11/30 11:08:13 by lemille          ###   ########lyon.fr   */
+/*   Updated: 2026/12/07 10:26:18 by lemille          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,5 +27,6 @@ char	*ft_strjoin(char const *s1, char const *s2);
 char	*ft_strldup(const char *src, size_t size);
 char	*ft_strchr(const char *s, int c);
 size_t	ft_get_newline(const char *s);
+void	*ft_free_all(void *a, void *b);
 
 #endif
